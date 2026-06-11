@@ -26,8 +26,9 @@
   body {
     font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
     background:
-      radial-gradient(1200px 500px at 70% -10%, rgba(255, 157, 60, .12), transparent 60%),
+      radial-gradient(1200px 500px at 70% -10%, rgba(255, 157, 60, .14), transparent 60%),
       radial-gradient(900px 420px at 10% 110%, rgba(88, 183, 232, .10), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0 2px, transparent 2px 12px),
       var(--bg);
     color: var(--ink);
     min-height: 100vh;
@@ -40,26 +41,35 @@
   /* ---------- top bar ---------- */
   .topbar {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap;
+    gap: 12px; flex-wrap: wrap; position: relative; overflow: hidden;
     background: linear-gradient(180deg, var(--panel-2), var(--panel));
     border: 1px solid var(--line); border-radius: 14px;
     padding: 10px 16px; margin-bottom: 14px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .topbar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, #ff6a3c 18%, #ffd84d 50%, #ff6a3c 82%, transparent);
+    filter: blur(.4px); opacity: .85;
   }
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .04em; }
   .logo .mark {
     width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
-    background: linear-gradient(160deg, #ff9d3c, #ff6a3c); color: #1b1206; font-size: 13px; font-weight: 900;
+    background: linear-gradient(160deg, #ffc23c, #ff6a3c 70%, #e0431f);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 10px rgba(255,106,60,.35);
+    color: #1b1206; font-size: 13px; font-weight: 900;
   }
   .logo small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; letter-spacing: .12em; }
   .stats { display: flex; gap: 10px; flex-wrap: wrap; }
   .stat {
-    background: rgba(0,0,0,.25); border: 1px solid var(--line); border-radius: 10px;
+    background: linear-gradient(180deg, rgba(0,0,0,.32), rgba(0,0,0,.18));
+    border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
     padding: 6px 12px; font-size: 14px; min-width: 86px; text-align: center;
   }
-  .stat b { font-size: 17px; color: var(--molten); }
+  .stat b { font-size: 17px; color: var(--molten); text-shadow: 0 0 12px rgba(255,216,77,.35); }
   .stat .lbl { display: block; font-size: 11px; color: var(--muted); letter-spacing: .08em; }
-  #lives b { color: var(--bad); letter-spacing: 2px; }
+  #lives b { color: var(--bad); letter-spacing: 2px; text-shadow: 0 0 12px rgba(255,93,93,.45); }
 
   /* ---------- layout ---------- */
   .game { display: grid; grid-template-columns: 320px 1fr; gap: 14px; }
@@ -68,12 +78,13 @@
   .panel {
     background: linear-gradient(180deg, var(--panel-2), var(--panel));
     border: 1px solid var(--line); border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
   }
 
   /* ---------- customer ---------- */
   .customer { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 360px; }
   .customer h2 { font-size: 13px; color: var(--muted); letter-spacing: .14em; font-weight: 600; }
+  .customer h2::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--hot); margin-right: 8px; box-shadow: 0 0 8px rgba(255,157,60,.8); }
   .cust-card { display: flex; gap: 12px; align-items: center; }
   .cust-card.enter { animation: walkIn .5s ease; }
   .cust-card.leave-angry { animation: stomp .6s ease forwards; }
@@ -81,13 +92,15 @@
   @keyframes stomp { to { transform: translateX(-60px) rotate(-6deg); opacity: 0; } }
   .avatar {
     width: 84px; height: 84px; border-radius: 50%; overflow: hidden; flex: none;
-    border: 3px solid var(--line); background: #101820;
+    border: 3px solid #41566b; background: #101820;
+    box-shadow: 0 6px 16px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.08);
   }
   .avatar svg { width: 100%; height: 100%; display: block; }
   .cust-name { font-size: 18px; font-weight: 800; }
   .cust-title { font-size: 12px; color: var(--muted); }
   .bubble {
-    position: relative; background: #0f1620; border: 1px solid var(--line);
+    position: relative; background: linear-gradient(180deg, #121b27, #0d141d);
+    border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
     border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.6; min-height: 72px;
   }
   .bubble::before {
@@ -96,18 +109,25 @@
   }
   .order-tag {
     display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 999px;
-    background: rgba(255, 157, 60, .15); border: 1px solid rgba(255, 157, 60, .5);
+    background: linear-gradient(180deg, rgba(255,157,60,.22), rgba(255,157,60,.08));
+    border: 1px solid rgba(255, 157, 60, .5);
     color: var(--hot); font-weight: 700; font-size: 13px;
   }
   .patience { margin-top: 2px; }
   .patience .lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-  .bar { height: 14px; background: #0d141b; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .bar { height: 14px; background: #0d141b; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,.5); }
   .bar > i {
     display: block; height: 100%; width: 100%;
-    background: linear-gradient(90deg, var(--good), #a3e063);
-    border-radius: 999px; transition: width .25s linear, background .3s;
+    background:
+      repeating-linear-gradient(120deg, rgba(255,255,255,.18) 0 8px, transparent 8px 16px),
+      linear-gradient(180deg, #6fe39c, #36b368);
+    border-radius: 999px; transition: width .25s linear;
+    animation: barFlow 1.2s linear infinite;
   }
-  .bar.low > i { background: linear-gradient(90deg, var(--bad), #ff9d5d); }
+  @keyframes barFlow { to { background-position: 32px 0, 0 0; } }
+  .bar.low > i { background:
+      repeating-linear-gradient(120deg, rgba(255,255,255,.18) 0 8px, transparent 8px 16px),
+      linear-gradient(180deg, #ff7d6c, #e0432d); }
   .bar.flash { animation: barFlash .35s; }
   @keyframes barFlash { 50% { box-shadow: 0 0 0 3px rgba(255,93,93,.6); } }
 
@@ -116,41 +136,51 @@
     display: flex; align-items: center; gap: 8px; padding: 5px 10px;
     background: rgba(0,0,0,.2); border: 1px solid var(--line); border-radius: 8px; color: var(--muted);
   }
-  .order-list .row.done { color: var(--good); border-color: rgba(76,209,126,.4); }
+  .order-list .row.done { color: var(--good); border-color: rgba(76,209,126,.4); background: rgba(40,90,60,.12); }
   .order-list .row .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
-  .order-list .row.done .dot { background: var(--good); }
+  .order-list .row.done .dot { background: var(--good); box-shadow: 0 0 8px rgba(76,209,126,.8); }
 
   /* ---------- workshop ---------- */
   .workshop { display: flex; flex-direction: column; gap: 14px; }
   .bay { padding: 14px 16px; }
   .bay-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
   .bay-head h2 { font-size: 13px; color: var(--muted); letter-spacing: .14em; font-weight: 600; }
+  .bay-head h2::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--blue); margin-right: 8px; box-shadow: 0 0 8px rgba(88,183,232,.8); }
   .bay-head .veh-name { font-size: 14px; font-weight: 800; color: var(--blue); }
   .bay-stage {
     background:
-      repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,255,255,.03) 38px 40px),
-      linear-gradient(180deg, #0e151d, #121b24);
+      /* 顶部警示条 */
+      repeating-linear-gradient(45deg, rgba(255,205,77,.20) 0 12px, rgba(20,26,33,.0) 12px 24px) top / 100% 9px no-repeat,
+      /* 天车聚光灯 */
+      radial-gradient(460px 220px at 50% -8%, rgba(255,206,128,.20), transparent 70%),
+      radial-gradient(280px 160px at 18% 0%, rgba(120,190,255,.08), transparent 70%),
+      /* 立柱 */
+      repeating-linear-gradient(90deg, transparent 0 64px, rgba(255,255,255,.028) 64px 67px),
+      /* 地面分界 */
+      linear-gradient(180deg, #0a1118 0%, #0f1922 66%, #16222e 66.5%, #0c1219 67%, #0b1016 100%);
     border: 1px solid var(--line); border-radius: 12px;
     height: 280px; display: grid; place-items: center; overflow: hidden; position: relative;
+    box-shadow: inset 0 0 60px rgba(0,0,0,.55);
   }
-  .bay-stage svg.vehicle { width: min(96%, 520px); height: 92%; }
+  .bay-stage svg.vehicle { width: min(96%, 520px); height: 92%; filter: drop-shadow(0 12px 16px rgba(0,0,0,.5)); }
   .vehicle [data-part] { transition: opacity .2s; }
-  .vehicle .ghost { opacity: .13; filter: grayscale(1); }
+  .vehicle .ghost { opacity: .14; filter: grayscale(1) brightness(1.6); }
   .vehicle .pop { animation: partPop .45s cubic-bezier(.2, 1.6, .4, 1); }
   @keyframes partPop { 0% { transform: scale(.6); opacity: .2; } 100% { transform: scale(1); opacity: 1; } }
   .vehicle.shipped { animation: shipOff 1s ease-in forwards; }
   @keyframes shipOff { 30% { transform: translateY(6px); } 100% { transform: translateY(-340px); opacity: 0; } }
   .bay-msg {
-    position: absolute; inset: auto 0 10px 0; text-align: center;
-    font-size: 13px; color: var(--muted); pointer-events: none;
+    position: absolute; inset: auto 0 8px 0; text-align: center;
+    font-size: 12px; color: rgba(157,176,189,.7); pointer-events: none; letter-spacing: .06em;
   }
   .toast {
-    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
     padding: 8px 18px; border-radius: 999px; font-weight: 800; font-size: 15px;
-    background: rgba(20, 30, 24, .92); border: 1px solid var(--good); color: var(--good);
+    background: rgba(16, 28, 21, .94); border: 1px solid var(--good); color: var(--good);
+    box-shadow: 0 6px 20px rgba(0,0,0,.5), 0 0 18px rgba(76,209,126,.25);
     opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; white-space: nowrap; z-index: 5;
   }
-  .toast.bad { border-color: var(--bad); color: var(--bad); background: rgba(36, 18, 18, .92); }
+  .toast.bad { border-color: var(--bad); color: var(--bad); background: rgba(38, 16, 16, .94); box-shadow: 0 6px 20px rgba(0,0,0,.5), 0 0 18px rgba(255,93,93,.25); }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(4px); }
 
   /* ---------- workstation ---------- */
@@ -159,28 +189,38 @@
   .step-chip {
     font-size: 12px; padding: 4px 12px; border-radius: 999px;
     border: 1px solid var(--line); color: var(--muted); letter-spacing: .06em;
+    background: rgba(0,0,0,.18);
   }
-  .step-chip.on { border-color: var(--hot); color: var(--hot); background: rgba(255,157,60,.1); font-weight: 700; }
+  .step-chip.on {
+    border-color: var(--hot); color: var(--hot); font-weight: 700;
+    background: linear-gradient(180deg, rgba(255,157,60,.2), rgba(255,157,60,.06));
+    box-shadow: 0 0 14px rgba(255,157,60,.25);
+  }
   .station-title { font-size: 16px; font-weight: 800; width: 100%; }
   .station-title small { color: var(--muted); font-weight: 400; margin-left: 8px; }
 
   .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; }
   .mold {
-    background: linear-gradient(180deg, #28333f, #1d2731);
-    border: 1px solid var(--line); border-radius: 12px;
+    background: linear-gradient(180deg, #2c3a48, #1d2731 60%, #1a232d);
+    border: 1px solid #3a4d5c; border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 3px 8px rgba(0,0,0,.3);
     padding: 10px 8px 9px; text-align: center; cursor: pointer;
     transition: transform .12s, border-color .12s, box-shadow .12s;
   }
-  .mold:hover { transform: translateY(-3px); border-color: var(--hot); box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+  .mold:hover {
+    transform: translateY(-3px); border-color: var(--hot);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 10px 20px rgba(0,0,0,.4), 0 0 16px rgba(255,157,60,.18);
+  }
   .mold .icon {
     height: 56px; display: grid; place-items: center; margin-bottom: 6px;
-    background: rgba(0,0,0,.22); border-radius: 8px; padding: 4px;
+    background: radial-gradient(90px 46px at 50% 28%, rgba(255,255,255,.09), rgba(0,0,0,.3));
+    border: 1px solid rgba(0,0,0,.35); border-radius: 8px; padding: 4px;
   }
-  .mold .icon svg { max-width: 100%; max-height: 100%; }
+  .mold .icon svg { max-width: 100%; max-height: 100%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.45)); }
   .mold .name { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
   .mold .from { font-size: 10.5px; color: var(--muted); }
   .mold.done { opacity: .45; cursor: default; border-color: rgba(76,209,126,.5); }
-  .mold.done:hover { transform: none; box-shadow: none; }
+  .mold.done:hover { transform: none; box-shadow: inset 0 1px 0 rgba(255,255,255,.09); }
   .mold.done .name::after { content: " ✓"; color: var(--good); }
   .mold.shake { animation: shake .4s; border-color: var(--bad) !important; }
   @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
@@ -190,50 +230,70 @@
   .gauge-product {
     display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
     background: rgba(0,0,0,.25); border: 1px solid var(--line); border-radius: 10px; padding: 8px 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
     font-size: 13px; color: var(--muted);
   }
   .gauge-product b { color: var(--blue); }
-  .bottle { width: 26px; height: 34px; }
-  .gauge { position: relative; height: 46px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); cursor: pointer; }
+  .bottle { width: 26px; height: 34px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+  .gauge {
+    position: relative; height: 46px; border-radius: 12px; overflow: hidden;
+    border: 1px solid #3e5260; cursor: pointer;
+    box-shadow: inset 0 3px 8px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.06);
+  }
+  .gauge::after {
+    content: ""; position: absolute; inset: 0 0 55% 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0));
+    pointer-events: none;
+  }
   .gauge .zones { display: flex; height: 100%; }
-  .gauge .z-red { background: linear-gradient(180deg, #7e2f2f, #5d2424); }
-  .gauge .z-yellow { background: linear-gradient(180deg, #8a6f2a, #6b5520); }
-  .gauge .z-green { background: linear-gradient(180deg, #2f7e4d, #24613b); box-shadow: inset 0 0 18px rgba(120, 255, 170, .35); }
+  .gauge .z-red { background: linear-gradient(180deg, #8e3434, #5d2424); }
+  .gauge .z-yellow { background: linear-gradient(180deg, #9b7c2e, #6b5520); }
+  .gauge .z-green { background: linear-gradient(180deg, #35915a, #24613b); box-shadow: inset 0 0 22px rgba(120, 255, 170, .5); }
   .gauge .needle {
     position: absolute; top: -4px; bottom: -4px; width: 5px; left: 0;
-    background: #fff; border-radius: 3px; box-shadow: 0 0 10px rgba(255,255,255,.8);
+    background: linear-gradient(180deg, #fff, #cfe2ee);
+    border-radius: 3px; box-shadow: 0 0 12px rgba(255,255,255,.95), 0 0 26px rgba(255,255,255,.4);
   }
   .gauge-labels { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
   .gauge-labels .mid { color: var(--good); font-weight: 700; }
   .btn {
     display: inline-block; border: 0; cursor: pointer; font-family: inherit;
-    background: linear-gradient(160deg, #ff9d3c, #ff6a3c); color: #221204;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0) 46%),
+      linear-gradient(160deg, #ffae3c, #ff6a3c);
+    color: #221204;
     font-size: 17px; font-weight: 900; letter-spacing: .12em;
     padding: 12px 46px; border-radius: 999px; margin-top: 16px;
-    box-shadow: 0 6px 0 #a8501f, 0 12px 24px rgba(0,0,0,.4);
+    box-shadow: 0 6px 0 #a8501f, 0 12px 24px rgba(0,0,0,.4), 0 0 24px rgba(255,157,60,.25);
     transition: transform .08s, box-shadow .08s;
   }
   .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #a8501f, 0 6px 14px rgba(0,0,0,.4); }
-  .btn.blue { background: linear-gradient(160deg, #58b7e8, #3a8fd0); box-shadow: 0 6px 0 #20557e, 0 12px 24px rgba(0,0,0,.4); }
+  .btn.blue {
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0) 46%),
+      linear-gradient(160deg, #6cc4f0, #3a8fd0);
+    box-shadow: 0 6px 0 #20557e, 0 12px 24px rgba(0,0,0,.4), 0 0 24px rgba(88,183,232,.25);
+  }
   .btn.blue:active { box-shadow: 0 2px 0 #20557e, 0 6px 14px rgba(0,0,0,.4); }
 
   /* casting animation */
   .casting { text-align: center; padding-top: 6px; }
-  .casting .machine-svg { width: min(420px, 90%); }
-  .cast-label { margin-top: 10px; font-size: 15px; font-weight: 700; color: var(--hot); letter-spacing: .1em; }
+  .casting .machine-svg { width: min(440px, 92%); filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+  .cast-label { margin-top: 10px; font-size: 15px; font-weight: 700; color: var(--hot); letter-spacing: .1em; text-shadow: 0 0 14px rgba(255,157,60,.5); }
   .mold-half { transition: transform .5s ease; }
   .casting.closed .mold-left { transform: translateX(52px); }
   .casting.closed .mold-right { transform: translateX(-52px); }
-  .spark { opacity: 0; }
-  .casting.firing .spark { animation: sparkle .5s infinite alternate; opacity: 1; }
-  @keyframes sparkle { from { opacity: .3; } to { opacity: 1; } }
+  .spark, .molten { opacity: 0; transition: opacity .25s; }
+  .casting.firing .spark { animation: sparkle .4s infinite alternate; opacity: 1; }
+  .casting.firing .molten { opacity: 1; }
+  @keyframes sparkle { from { opacity: .35; } to { opacity: 1; } }
 
   .quality-flash {
     font-size: 22px; font-weight: 900; margin-top: 14px; min-height: 30px; letter-spacing: .06em;
   }
-  .q-perfect { color: var(--molten); text-shadow: 0 0 18px rgba(255,216,77,.6); }
-  .q-good { color: var(--good); }
-  .q-scrap { color: var(--bad); }
+  .q-perfect { color: var(--molten); text-shadow: 0 0 18px rgba(255,216,77,.7); }
+  .q-good { color: var(--good); text-shadow: 0 0 14px rgba(76,209,126,.4); }
+  .q-scrap { color: var(--bad); text-shadow: 0 0 14px rgba(255,93,93,.5); }
 
   /* ---------- overlays ---------- */
   .overlay {
@@ -244,12 +304,13 @@
   .modal {
     width: min(640px, 100%); background: linear-gradient(180deg, var(--panel-2), var(--panel));
     border: 1px solid var(--line); border-radius: 18px; padding: 30px 32px; text-align: center;
-    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06);
   }
   .modal h1 { font-size: 30px; margin-bottom: 4px; letter-spacing: .04em; }
-  .modal h1 span { color: var(--hot); }
-  .modal .sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-  .howto { text-align: left; display: grid; gap: 10px; margin: 18px 0 6px; }
+  .modal h1 span { color: var(--hot); text-shadow: 0 0 22px rgba(255,157,60,.5); }
+  .modal .sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .veh-row { font-size: 30px; letter-spacing: 14px; margin: 6px 0 10px; text-shadow: 0 4px 14px rgba(0,0,0,.6); }
+  .howto { text-align: left; display: grid; gap: 10px; margin: 14px 0 6px; }
   .howto .step { display: flex; gap: 12px; align-items: flex-start; background: rgba(0,0,0,.22); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.55; }
   .howto .n {
     flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
@@ -272,12 +333,103 @@
   .money-pop {
     position: absolute; font-weight: 900; color: var(--molten); font-size: 20px;
     pointer-events: none; animation: floatUp 1.1s ease-out forwards; z-index: 6;
-    text-shadow: 0 2px 8px rgba(0,0,0,.7);
+    text-shadow: 0 2px 8px rgba(0,0,0,.7), 0 0 16px rgba(255,216,77,.5);
   }
   @keyframes floatUp { to { transform: translateY(-60px); opacity: 0; } }
 </style>
 </head>
 <body>
+
+<!-- 全局渐变 / 滤镜库（页面内所有 SVG 共用） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gJet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3f8fc"/><stop offset=".45" stop-color="#c0d3e1"/>
+      <stop offset=".78" stop-color="#8fabbf"/><stop offset="1" stop-color="#5e7a8e"/>
+    </linearGradient>
+    <linearGradient id="gWing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfdde8"/><stop offset=".55" stop-color="#90a9bc"/><stop offset="1" stop-color="#5d788d"/>
+    </linearGradient>
+    <radialGradient id="gGlass" cx=".35" cy=".25" r="1.1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#aee6fb"/>
+      <stop offset=".75" stop-color="#4ba3cd"/><stop offset="1" stop-color="#23658a"/>
+    </radialGradient>
+    <linearGradient id="gSteelDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aab8c4"/><stop offset=".5" stop-color="#6e7e8c"/><stop offset="1" stop-color="#46535f"/>
+    </linearGradient>
+    <radialGradient id="gTire" cx=".4" cy=".35" r="1">
+      <stop offset="0" stop-color="#5d6873"/><stop offset=".7" stop-color="#2b333b"/><stop offset="1" stop-color="#171c21"/>
+    </radialGradient>
+    <linearGradient id="gArmor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9cb074"/><stop offset=".5" stop-color="#69804a"/><stop offset="1" stop-color="#43522f"/>
+    </linearGradient>
+    <linearGradient id="gArmorLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aebf85"/><stop offset="1" stop-color="#5a6c3e"/>
+    </linearGradient>
+    <linearGradient id="gBarrel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7e9156"/><stop offset=".5" stop-color="#55663a"/><stop offset="1" stop-color="#333d24"/>
+    </linearGradient>
+    <linearGradient id="gTrack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b6452"/><stop offset=".6" stop-color="#363d2f"/><stop offset="1" stop-color="#1d211a"/>
+    </linearGradient>
+    <radialGradient id="gWheel" cx=".4" cy=".35" r="1">
+      <stop offset="0" stop-color="#b3bf9e"/><stop offset=".55" stop-color="#737e60"/><stop offset="1" stop-color="#3d4433"/>
+    </radialGradient>
+    <linearGradient id="gRocket" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bcc8d2"/><stop offset=".35" stop-color="#ffffff"/>
+      <stop offset=".75" stop-color="#dde6ec"/><stop offset="1" stop-color="#a8b5c0"/>
+    </linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9d78"/><stop offset=".4" stop-color="#e85a3a"/><stop offset="1" stop-color="#a52e18"/>
+    </linearGradient>
+    <linearGradient id="gNozzle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cfd8e0"/><stop offset=".45" stop-color="#74828f"/><stop offset="1" stop-color="#3f4953"/>
+    </linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#e8b73f"/>
+      <stop offset=".8" stop-color="#c08c20"/><stop offset="1" stop-color="#96690f"/>
+    </linearGradient>
+    <linearGradient id="gSolar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#79b8ff"/><stop offset=".45" stop-color="#2d62b4"/><stop offset="1" stop-color="#16335f"/>
+    </linearGradient>
+    <radialGradient id="gDish" cx=".5" cy=".2" r="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#c8d3dc"/><stop offset="1" stop-color="#8494a2"/>
+    </radialGradient>
+    <linearGradient id="gSaucer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6fafd"/><stop offset=".4" stop-color="#c3d0db"/>
+      <stop offset=".72" stop-color="#7e91a3"/><stop offset="1" stop-color="#4d5d6d"/>
+    </linearGradient>
+    <radialGradient id="gDome" cx=".4" cy=".2" r="1.1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".4" stop-color="#aef0fb" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#3690b5" stop-opacity=".92"/>
+    </radialGradient>
+    <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8c8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd84d" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffd84d" stop-opacity=".05"/>
+    </linearGradient>
+    <radialGradient id="gSkin" cx=".4" cy=".3" r="1">
+      <stop offset="0" stop-color="#ffdfb8"/><stop offset=".7" stop-color="#f0bf8d"/><stop offset="1" stop-color="#d49a63"/>
+    </radialGradient>
+    <radialGradient id="gSkin2" cx=".4" cy=".3" r="1">
+      <stop offset="0" stop-color="#f5cf9e"/><stop offset=".7" stop-color="#e0ac72"/><stop offset="1" stop-color="#bf8a4e"/>
+    </radialGradient>
+    <radialGradient id="gAlien" cx=".4" cy=".25" r="1">
+      <stop offset="0" stop-color="#b3ec7c"/><stop offset=".6" stop-color="#7ec850"/><stop offset="1" stop-color="#4f8f2c"/>
+    </radialGradient>
+    <radialGradient id="gMolten" cx=".5" cy=".5" r=".6">
+      <stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffb13c"/><stop offset="1" stop-color="#ff6a3c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="fGlowBig" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
 <div class="wrap">
   <div class="topbar">
     <div class="logo">
@@ -350,6 +502,7 @@
   <div class="modal">
     <h1>RL <span>压铸装配大亨</span></h1>
     <p class="sub">顾客下单飞机、坦克、火箭、卫星、UFO —— 每个零件都要你亲手压铸！</p>
+    <div class="veh-row">✈️ 🛡️ 🚀 🛰️ 🛸</div>
     <div class="howto">
       <div class="step"><span class="n">1</span><div><b>接单：</b>不同顾客点不同的载具。看清订单清单，在模具架上选出正确零件的模具——选错模具顾客会不耐烦！</div></div>
       <div class="step"><span class="n">2</span><div><b>喷脱模剂：</b>指针来回摆动，停在绿区即为完美喷涂。喷太少会<b>粘模</b>，喷太多会产生<b>气孔</b>，都会出废品返工。</div></div>
@@ -383,6 +536,7 @@
 
 /* =====================================================
    载具与零件（SVG 分组，data-part 即零件 id）
+   渐变/滤镜引用页面顶部的全局 defs
 ===================================================== */
 const VEHICLES = {
   plane: {
@@ -395,34 +549,48 @@ const VEHICLES = {
       { id: "engine", name: "涡轮引擎壳体" },
       { id: "gear", name: "起落架" },
     ],
+    shadow: `<ellipse cx="215" cy="242" rx="160" ry="13" fill="#000" opacity=".3"/>`,
     svg: `
       <g data-part="tail">
-        <path d="M72 132 L122 127 L104 66 L78 70 Z" fill="#7e98ad" stroke="#4d6478" stroke-width="3"/>
+        <path d="M72 132 L122 127 L104 66 L78 70 Z" fill="url(#gWing)" stroke="#3e5468" stroke-width="2.5"/>
+        <path d="M79 74 L103 70 L98 92 L83 95 Z" fill="#e85a3a"/>
+        <path d="M74 128 L118 124 L116 116 L76 120 Z" fill="#fff" opacity=".25"/>
       </g>
       <g data-part="fuselage">
-        <path d="M58 150 Q66 126 112 122 L318 116 Q372 122 396 146 Q374 166 318 168 L112 172 Q66 170 58 150 Z" fill="#b8c8d6" stroke="#5a7184" stroke-width="3"/>
-        <path d="M60 152 Q70 168 112 170 L318 166 Q368 164 392 148 L60 152 Z" fill="#93a9bb" opacity=".5"/>
-        <circle cx="160" cy="145" r="6.5" fill="#e6f2fa" stroke="#5a7184" stroke-width="2"/>
-        <circle cx="192" cy="144" r="6.5" fill="#e6f2fa" stroke="#5a7184" stroke-width="2"/>
-        <circle cx="224" cy="143" r="6.5" fill="#e6f2fa" stroke="#5a7184" stroke-width="2"/>
-        <circle cx="256" cy="142" r="6.5" fill="#e6f2fa" stroke="#5a7184" stroke-width="2"/>
+        <path d="M58 150 Q66 126 112 122 L318 116 Q372 122 396 146 Q374 166 318 168 L112 172 Q66 170 58 150 Z" fill="url(#gJet)" stroke="#486073" stroke-width="2.5"/>
+        <path d="M60 152 Q70 168 112 170 L318 166 Q368 164 392 148 L60 152 Z" fill="#54718a" opacity=".4"/>
+        <path d="M72 138 L370 130 L372 137 L72 145 Z" fill="#3a89c0" opacity=".85"/>
+        <path d="M86 128 Q200 120 330 119 L330 123 Q200 124 86 132 Z" fill="#fff" opacity=".5"/>
+        <circle cx="160" cy="146" r="6.5" fill="url(#gGlass)" stroke="#46606f" stroke-width="1.5"/>
+        <circle cx="192" cy="145" r="6.5" fill="url(#gGlass)" stroke="#46606f" stroke-width="1.5"/>
+        <circle cx="224" cy="144" r="6.5" fill="url(#gGlass)" stroke="#46606f" stroke-width="1.5"/>
+        <circle cx="256" cy="143" r="6.5" fill="url(#gGlass)" stroke="#46606f" stroke-width="1.5"/>
+        <ellipse cx="388" cy="145" rx="7" ry="10" fill="#fff" opacity=".3"/>
       </g>
       <g data-part="cockpit">
-        <path d="M304 117 Q338 109 362 133 L304 139 Z" fill="#9fdcf5" stroke="#3e7e9c" stroke-width="3"/>
+        <path d="M304 117 Q338 109 362 133 L304 139 Z" fill="url(#gGlass)" stroke="#2e6c8c" stroke-width="2.5"/>
+        <path d="M310 118 Q330 113 344 122 L312 126 Z" fill="#fff" opacity=".55"/>
       </g>
       <g data-part="wing">
-        <path d="M172 158 L284 154 L238 220 L150 220 Z" fill="#7e98ad" stroke="#4d6478" stroke-width="3"/>
+        <path d="M172 158 L284 154 L238 220 L150 220 Z" fill="url(#gWing)" stroke="#3e5468" stroke-width="2.5"/>
+        <path d="M176 160 L278 156 L272 165 L172 169 Z" fill="#fff" opacity=".3"/>
+        <path d="M158 208 L232 208 L228 214 L154 214 Z" fill="#46606f" opacity=".5"/>
+        <circle cx="156" cy="217" r="3.2" fill="#ff5d5d" filter="url(#fGlow)"/>
       </g>
       <g data-part="engine">
-        <rect x="196" y="170" width="80" height="30" rx="15" fill="#697f92" stroke="#41525f" stroke-width="3"/>
-        <circle cx="268" cy="185" r="10" fill="#2f3c46"/>
-        <rect x="200" y="178" width="56" height="5" rx="2.5" fill="#8da3b5"/>
+        <rect x="196" y="170" width="80" height="30" rx="15" fill="url(#gSteelDark)" stroke="#39444f" stroke-width="2.5"/>
+        <rect x="200" y="173" width="70" height="7" rx="3.5" fill="#fff" opacity=".3"/>
+        <circle cx="268" cy="185" r="11" fill="url(#gTire)" stroke="#222a31" stroke-width="2"/>
+        <circle cx="268" cy="185" r="4" fill="#9fb2c2"/>
+        <path d="M262 179 L274 191 M274 179 L262 191" stroke="#7a8a98" stroke-width="1.6"/>
       </g>
       <g data-part="gear">
-        <rect x="318" y="166" width="6" height="26" fill="#41525f"/>
-        <circle cx="321" cy="198" r="11" fill="#2b333b" stroke="#11161a" stroke-width="3"/>
-        <rect x="128" y="170" width="6" height="22" fill="#41525f"/>
-        <circle cx="131" cy="198" r="11" fill="#2b333b" stroke="#11161a" stroke-width="3"/>
+        <rect x="318" y="166" width="6" height="26" fill="url(#gSteelDark)"/>
+        <circle cx="321" cy="198" r="11" fill="url(#gTire)" stroke="#10151a" stroke-width="2.5"/>
+        <circle cx="321" cy="198" r="3.6" fill="#8d99a6"/>
+        <rect x="128" y="170" width="6" height="22" fill="url(#gSteelDark)"/>
+        <circle cx="131" cy="198" r="11" fill="url(#gTire)" stroke="#10151a" stroke-width="2.5"/>
+        <circle cx="131" cy="198" r="3.6" fill="#8d99a6"/>
       </g>`,
   },
   tank: {
@@ -435,35 +603,50 @@ const VEHICLES = {
       { id: "mg", name: "并列机枪" },
       { id: "antenna", name: "通讯天线座" },
     ],
+    shadow: `<ellipse cx="212" cy="272" rx="165" ry="11" fill="#000" opacity=".35"/>`,
     svg: `
       <g data-part="antenna">
         <path d="M160 134 L140 70" stroke="#9bab85" stroke-width="3" fill="none"/>
-        <circle cx="140" cy="67" r="4" fill="#9bab85"/>
+        <circle cx="140" cy="67" r="4" fill="#ffd84d" filter="url(#fGlow)"/>
+        <rect x="153" y="128" width="13" height="9" rx="2" fill="url(#gBarrel)" stroke="#2c351d" stroke-width="1.5"/>
       </g>
       <g data-part="cannon">
-        <rect x="266" y="146" width="126" height="13" rx="5" fill="#4c5839" stroke="#39422c" stroke-width="3"/>
-        <rect x="376" y="141" width="18" height="23" rx="4" fill="#4c5839" stroke="#39422c" stroke-width="3"/>
+        <rect x="266" y="146" width="126" height="13" rx="5" fill="url(#gBarrel)" stroke="#2c351d" stroke-width="2.5"/>
+        <rect x="300" y="143" width="14" height="19" rx="3" fill="#3c4928" stroke="#2c351d" stroke-width="1.5"/>
+        <rect x="376" y="141" width="18" height="23" rx="4" fill="url(#gBarrel)" stroke="#2c351d" stroke-width="2.5"/>
+        <path d="M381 146 V159 M388 146 V159" stroke="#2c351d" stroke-width="1.6"/>
+        <rect x="268" y="148" width="106" height="3" fill="#aebf85" opacity=".5"/>
       </g>
       <g data-part="mg">
-        <rect x="196" y="106" width="5" height="28" fill="#39422c"/>
-        <rect x="196" y="105" width="28" height="6" rx="3" fill="#39422c"/>
+        <rect x="196" y="106" width="5" height="28" fill="#2f3a22"/>
+        <rect x="196" y="105" width="28" height="6" rx="3" fill="url(#gBarrel)" stroke="#2c351d" stroke-width="1.2"/>
       </g>
       <g data-part="turret">
-        <path d="M150 172 Q158 130 212 130 Q266 130 272 172 Z" fill="#6c7b53" stroke="#39422c" stroke-width="3"/>
-        <ellipse cx="212" cy="134" rx="20" ry="6" fill="#5d6b48" stroke="#39422c" stroke-width="2"/>
+        <path d="M150 172 Q158 130 212 130 Q266 130 272 172 Z" fill="url(#gArmor)" stroke="#2f3a22" stroke-width="2.5"/>
+        <path d="M160 152 Q170 138 212 137 Q250 137 262 152 L258 145 Q244 133 212 133 Q178 133 165 145 Z" fill="#c2d099" opacity=".45"/>
+        <ellipse cx="212" cy="134" rx="20" ry="6" fill="url(#gArmorLight)" stroke="#2f3a22" stroke-width="2"/>
+        <rect x="236" y="150" width="22" height="8" rx="2" fill="#39462a" opacity=".8"/>
+        <path d="M178 156 l2 4 4.5.4 -3.3 3 .9 4.4 -4.1-2.2 -4.1 2.2 .9-4.4 -3.3-3 4.5-.4 Z" fill="#ffd84d" opacity=".9"/>
       </g>
       <g data-part="hull">
-        <path d="M70 210 L356 210 L330 170 L98 170 Z" fill="#5d6b48" stroke="#39422c" stroke-width="3"/>
-        <rect x="110" y="182" width="44" height="9" rx="3" fill="#39422c" opacity=".5"/>
-        <rect x="270" y="182" width="44" height="9" rx="3" fill="#39422c" opacity=".5"/>
+        <path d="M70 210 L356 210 L330 170 L98 170 Z" fill="url(#gArmor)" stroke="#2f3a22" stroke-width="2.5"/>
+        <path d="M98 170 L330 170 L324 178 L104 178 Z" fill="#c2d099" opacity=".4"/>
+        <rect x="110" y="186" width="44" height="9" rx="3" fill="#2f3a22" opacity=".55"/>
+        <rect x="270" y="186" width="44" height="9" rx="3" fill="#2f3a22" opacity=".55"/>
+        <circle cx="84" cy="202" r="4" fill="#2f3a22"/>
+        <circle cx="344" cy="202" r="4" fill="#2f3a22"/>
       </g>
       <g data-part="tracks">
-        <rect x="62" y="208" width="300" height="58" rx="29" fill="#3d4436" stroke="#23271f" stroke-width="3"/>
-        <circle cx="102" cy="237" r="15" fill="#6b7361" stroke="#23271f" stroke-width="3"/>
-        <circle cx="157" cy="237" r="15" fill="#6b7361" stroke="#23271f" stroke-width="3"/>
-        <circle cx="212" cy="237" r="15" fill="#6b7361" stroke="#23271f" stroke-width="3"/>
-        <circle cx="267" cy="237" r="15" fill="#6b7361" stroke="#23271f" stroke-width="3"/>
-        <circle cx="322" cy="237" r="15" fill="#6b7361" stroke="#23271f" stroke-width="3"/>
+        <rect x="62" y="208" width="300" height="58" rx="29" fill="url(#gTrack)" stroke="#1a1e15" stroke-width="3"/>
+        <rect x="70" y="214" width="284" height="46" rx="23" fill="none" stroke="#566049" stroke-width="2.5" stroke-dasharray="5 7"/>
+        <circle cx="102" cy="237" r="15" fill="url(#gWheel)" stroke="#1a1e15" stroke-width="2.5"/>
+        <circle cx="157" cy="237" r="15" fill="url(#gWheel)" stroke="#1a1e15" stroke-width="2.5"/>
+        <circle cx="212" cy="237" r="15" fill="url(#gWheel)" stroke="#1a1e15" stroke-width="2.5"/>
+        <circle cx="267" cy="237" r="15" fill="url(#gWheel)" stroke="#1a1e15" stroke-width="2.5"/>
+        <circle cx="322" cy="237" r="15" fill="url(#gWheel)" stroke="#1a1e15" stroke-width="2.5"/>
+        <circle cx="102" cy="237" r="5" fill="#2c3124"/><circle cx="157" cy="237" r="5" fill="#2c3124"/>
+        <circle cx="212" cy="237" r="5" fill="#2c3124"/><circle cx="267" cy="237" r="5" fill="#2c3124"/>
+        <circle cx="322" cy="237" r="5" fill="#2c3124"/>
       </g>`,
   },
   rocket: {
@@ -476,30 +659,40 @@ const VEHICLES = {
       { id: "fairing", name: "整流罩" },
       { id: "tower", name: "逃逸塔" },
     ],
+    shadow: `<ellipse cx="210" cy="293" rx="80" ry="7" fill="#000" opacity=".35"/>`,
     svg: `
       <g data-part="tower">
-        <rect x="206" y="40" width="8" height="28" fill="#5a6570"/>
-        <path d="M210 22 L218 40 L202 40 Z" fill="#8d99a6" stroke="#5a6570" stroke-width="2"/>
+        <rect x="206" y="40" width="8" height="28" fill="url(#gSteelDark)"/>
+        <path d="M210 22 L218 40 L202 40 Z" fill="url(#gNozzle)" stroke="#46535f" stroke-width="2"/>
+        <path d="M203 62 L199 70 M217 62 L221 70" stroke="#46535f" stroke-width="2.5"/>
       </g>
       <g data-part="fairing">
-        <path d="M184 112 Q210 20 236 112 Z" fill="#d8513f" stroke="#a33526" stroke-width="3"/>
+        <path d="M184 112 Q210 20 236 112 Z" fill="url(#gRed)" stroke="#8c2812" stroke-width="2.5"/>
+        <path d="M196 96 Q202 48 210 38 Q205 60 203 96 Z" fill="#fff" opacity=".45"/>
       </g>
       <g data-part="stage2">
-        <rect x="184" y="110" width="52" height="62" fill="#e7ecf0" stroke="#7c8894" stroke-width="3"/>
-        <circle cx="210" cy="140" r="11" fill="#9fdcf5" stroke="#3e7e9c" stroke-width="3"/>
+        <rect x="184" y="110" width="52" height="62" fill="url(#gRocket)" stroke="#73808c" stroke-width="2.5"/>
+        <rect x="184" y="112" width="52" height="5" fill="#9fb0be" opacity=".7"/>
+        <circle cx="210" cy="140" r="11" fill="url(#gGlass)" stroke="#2e6c8c" stroke-width="2.5"/>
+        <circle cx="206" cy="136" r="3.5" fill="#fff" opacity=".7"/>
+        <text x="210" y="166" text-anchor="middle" font-size="9" font-weight="700" fill="#3a89c0">RL-1</text>
       </g>
       <g data-part="fins">
-        <path d="M180 224 L146 290 L180 264 Z" fill="#d8513f" stroke="#a33526" stroke-width="3"/>
-        <path d="M240 224 L274 290 L240 264 Z" fill="#d8513f" stroke="#a33526" stroke-width="3"/>
+        <path d="M180 224 L146 290 L180 264 Z" fill="url(#gRed)" stroke="#8c2812" stroke-width="2.5"/>
+        <path d="M240 224 L274 290 L240 264 Z" fill="url(#gRed)" stroke="#8c2812" stroke-width="2.5"/>
+        <path d="M178 230 L160 268 L178 254 Z" fill="#fff" opacity=".22"/>
       </g>
       <g data-part="stage1">
-        <rect x="178" y="170" width="64" height="90" fill="#f2f5f7" stroke="#7c8894" stroke-width="3"/>
-        <rect x="178" y="198" width="64" height="14" fill="#d8513f"/>
+        <rect x="178" y="170" width="64" height="90" fill="url(#gRocket)" stroke="#73808c" stroke-width="2.5"/>
+        <rect x="178" y="198" width="64" height="14" fill="url(#gRed)"/>
         <rect x="190" y="226" width="40" height="6" rx="3" fill="#aebac4"/>
+        <rect x="186" y="240" width="10" height="14" rx="2" fill="#c2cdd6" stroke="#8d99a6" stroke-width="1.4"/>
+        <path d="M178 172 H242" stroke="#8d99a6" stroke-width="1.4" opacity=".7"/>
       </g>
       <g data-part="nozzle">
-        <path d="M190 260 L230 260 L244 290 L176 290 Z" fill="#8d99a6" stroke="#5a6570" stroke-width="3"/>
-        <path d="M186 290 L234 290 L226 278 L194 278 Z" fill="#5a6570" opacity=".6"/>
+        <path d="M190 260 L230 260 L244 290 L176 290 Z" fill="url(#gNozzle)" stroke="#3a444e" stroke-width="2.5"/>
+        <path d="M184 276 L236 276" stroke="#3a444e" stroke-width="2" opacity=".7"/>
+        <ellipse cx="210" cy="290" rx="22" ry="5" fill="#ff9d3c" opacity=".85" filter="url(#fGlowBig)"/>
       </g>`,
   },
   satellite: {
@@ -512,34 +705,41 @@ const VEHICLES = {
       { id: "thruster", name: "姿控推进器" },
       { id: "rod", name: "信号探杆" },
     ],
+    shadow: `<circle cx="62" cy="60" r="1.6" fill="#fff" opacity=".8"/><circle cx="350" cy="48" r="1.3" fill="#fff" opacity=".7"/><circle cx="390" cy="220" r="1.5" fill="#fff" opacity=".6"/><circle cx="40" cy="236" r="1.2" fill="#fff" opacity=".7"/><circle cx="316" cy="262" r="1.4" fill="#fff" opacity=".5"/><circle cx="120" cy="36" r="1.2" fill="#fff" opacity=".6"/>`,
     svg: `
       <g data-part="dish">
-        <rect x="206" y="86" width="8" height="28" fill="#8d99a6"/>
-        <path d="M164 80 A46 26 0 0 0 256 80 Z" fill="#cdd6dd" stroke="#7c8894" stroke-width="3"/>
-        <rect x="208" y="58" width="4" height="24" fill="#8d99a6"/>
-        <circle cx="210" cy="55" r="6" fill="#d8513f"/>
+        <rect x="206" y="86" width="8" height="28" fill="url(#gSteelDark)"/>
+        <path d="M164 80 A46 26 0 0 0 256 80 Z" fill="url(#gDish)" stroke="#73808c" stroke-width="2.5"/>
+        <path d="M172 82 A38 19 0 0 0 248 82 Z" fill="#fff" opacity=".3"/>
+        <rect x="208" y="58" width="4" height="24" fill="url(#gSteelDark)"/>
+        <circle cx="210" cy="55" r="6" fill="#ff5d5d" filter="url(#fGlow)"/>
       </g>
       <g data-part="panelL">
-        <rect x="150" y="146" width="20" height="14" fill="#8d99a6"/>
-        <rect x="34" y="122" width="118" height="62" rx="4" fill="#2b5d9e" stroke="#1c3f6e" stroke-width="3"/>
-        <path d="M63 122 V184 M92 122 V184 M121 122 V184 M34 153 H152" stroke="#1c3f6e" stroke-width="2.5" fill="none"/>
+        <rect x="150" y="146" width="20" height="14" fill="url(#gSteelDark)"/>
+        <rect x="34" y="122" width="118" height="62" rx="4" fill="url(#gSolar)" stroke="#13284a" stroke-width="2.5"/>
+        <path d="M63 122 V184 M92 122 V184 M121 122 V184 M34 153 H152" stroke="#13284a" stroke-width="2" fill="none" opacity=".9"/>
+        <path d="M40 126 L78 126 L48 180 L38 180 Z" fill="#fff" opacity=".14"/>
       </g>
       <g data-part="panelR">
-        <rect x="250" y="146" width="20" height="14" fill="#8d99a6"/>
-        <rect x="268" y="122" width="118" height="62" rx="4" fill="#2b5d9e" stroke="#1c3f6e" stroke-width="3"/>
-        <path d="M297 122 V184 M326 122 V184 M355 122 V184 M268 153 H386" stroke="#1c3f6e" stroke-width="2.5" fill="none"/>
+        <rect x="250" y="146" width="20" height="14" fill="url(#gSteelDark)"/>
+        <rect x="268" y="122" width="118" height="62" rx="4" fill="url(#gSolar)" stroke="#13284a" stroke-width="2.5"/>
+        <path d="M297 122 V184 M326 122 V184 M355 122 V184 M268 153 H386" stroke="#13284a" stroke-width="2" fill="none" opacity=".9"/>
+        <path d="M274 126 L312 126 L282 180 L272 180 Z" fill="#fff" opacity=".14"/>
       </g>
       <g data-part="body">
-        <rect x="168" y="112" width="84" height="84" rx="6" fill="#d9a527" stroke="#9a731a" stroke-width="3"/>
-        <path d="M168 140 H252 M168 168 H252 M196 112 V196 M224 112 V196" stroke="#9a731a" stroke-width="2" opacity=".55" fill="none"/>
-        <rect x="178" y="122" width="22" height="14" rx="2" fill="#f5d97a"/>
+        <rect x="168" y="112" width="84" height="84" rx="6" fill="url(#gGold)" stroke="#8a5e0e" stroke-width="2.5"/>
+        <path d="M168 140 H252 M168 168 H252 M196 112 V196 M224 112 V196" stroke="#8a5e0e" stroke-width="1.6" opacity=".55" fill="none"/>
+        <rect x="176" y="118" width="26" height="16" rx="2" fill="#fff" opacity=".4"/>
+        <rect x="228" y="150" width="18" height="26" rx="2" fill="url(#gSteelDark)" stroke="#46535f" stroke-width="1.4"/>
+        <circle cx="184" cy="180" r="7" fill="url(#gGlass)" stroke="#2e6c8c" stroke-width="2"/>
       </g>
       <g data-part="thruster">
-        <path d="M194 196 L226 196 L234 222 L186 222 Z" fill="#5a6570" stroke="#3c454e" stroke-width="3"/>
+        <path d="M194 196 L226 196 L234 222 L186 222 Z" fill="url(#gNozzle)" stroke="#3a444e" stroke-width="2.5"/>
+        <ellipse cx="210" cy="222" rx="14" ry="3.5" fill="#9fdcf5" opacity=".8" filter="url(#fGlow)"/>
       </g>
       <g data-part="rod">
-        <rect x="246" y="196" width="5" height="38" fill="#8d99a6"/>
-        <circle cx="248" cy="238" r="7" fill="#d8513f"/>
+        <rect x="246" y="196" width="5" height="38" fill="url(#gSteelDark)"/>
+        <circle cx="248" cy="238" r="7" fill="#ff5d5d" filter="url(#fGlow)"/>
       </g>`,
   },
   ufo: {
@@ -551,30 +751,48 @@ const VEHICLES = {
       { id: "antenna", name: "探测天线" },
       { id: "beam", name: "牵引光束发生器" },
     ],
+    shadow: `<ellipse cx="210" cy="292" rx="95" ry="7" fill="#000" opacity=".3"/>`,
     svg: `
       <g data-part="beam">
-        <path d="M176 198 L244 198 L292 292 L128 292 Z" fill="#ffe46b" opacity=".5" stroke="#e8b50f" stroke-width="2" stroke-dasharray="7 6"/>
+        <path d="M176 198 L244 198 L292 292 L128 292 Z" fill="url(#gBeam)" stroke="#e8b50f" stroke-width="1.6" stroke-dasharray="7 6" opacity=".95"/>
+        <g transform="translate(196 244) rotate(-12)">
+          <ellipse cx="14" cy="8" rx="15" ry="9" fill="#f5efe0" stroke="#5b4632" stroke-width="1.6"/>
+          <circle cx="28" cy="3" r="6" fill="#f5efe0" stroke="#5b4632" stroke-width="1.6"/>
+          <circle cx="30" cy="1" r="1.1" fill="#33261a"/>
+          <ellipse cx="8" cy="6" rx="4" ry="3" fill="#5b4632"/>
+          <ellipse cx="19" cy="11" rx="3" ry="2.4" fill="#5b4632"/>
+          <path d="M5 15 L4 21 M12 16 L11 22 M20 16 L19 22 M26 14 L25 20" stroke="#5b4632" stroke-width="1.6"/>
+          <path d="M24 -2 Q27 -6 31 -4" stroke="#5b4632" stroke-width="1.4" fill="none"/>
+        </g>
       </g>
       <g data-part="antenna">
-        <rect x="208" y="84" width="4" height="30" fill="#5a6570"/>
-        <circle cx="210" cy="78" r="7" fill="#ff5d5d"/>
+        <rect x="208" y="84" width="4" height="30" fill="url(#gSteelDark)"/>
+        <circle cx="210" cy="78" r="7" fill="#ff5d5d" filter="url(#fGlowBig)"/>
       </g>
       <g data-part="dome">
-        <path d="M138 156 Q210 64 282 156 Z" fill="#aee6f7" opacity=".92" stroke="#3e7e9c" stroke-width="3"/>
-        <circle cx="210" cy="128" r="14" fill="#7ec850"/>
-        <circle cx="204" cy="125" r="3.4" fill="#1d2a12"/>
-        <circle cx="216" cy="125" r="3.4" fill="#1d2a12"/>
+        <path d="M138 156 Q210 64 282 156 Z" fill="url(#gDome)" stroke="#2e7da3" stroke-width="2.5"/>
+        <path d="M152 146 Q176 104 208 94 Q178 96 158 124 Z" fill="#fff" opacity=".5"/>
+        <ellipse cx="210" cy="132" rx="13" ry="15" fill="url(#gAlien)"/>
+        <ellipse cx="205" cy="128" rx="3.6" ry="4.6" fill="#142008"/>
+        <ellipse cx="215" cy="128" rx="3.6" ry="4.6" fill="#142008"/>
+        <circle cx="206" cy="126" r="1.2" fill="#cfe9b8"/>
+        <circle cx="216" cy="126" r="1.2" fill="#cfe9b8"/>
+        <path d="M205 141 Q210 144 215 141" stroke="#3a5c1e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
       </g>
       <g data-part="saucer">
-        <ellipse cx="210" cy="170" rx="152" ry="42" fill="#9aa7b4" stroke="#5a6570" stroke-width="3"/>
-        <path d="M58 170 Q210 120 362 170 Q210 152 58 170 Z" fill="#c4cfd9" opacity=".7"/>
+        <ellipse cx="210" cy="170" rx="152" ry="42" fill="url(#gSaucer)" stroke="#46566600" stroke-width="0"/>
+        <ellipse cx="210" cy="170" rx="152" ry="42" fill="none" stroke="#3f4d5c" stroke-width="2.5"/>
+        <path d="M58 170 Q210 116 362 170 Q210 148 58 170 Z" fill="#fff" opacity=".55"/>
+        <path d="M70 184 Q210 220 350 184 Q210 206 70 184 Z" fill="#2c3946" opacity=".45"/>
+        <ellipse cx="150" cy="158" rx="9" ry="5" fill="#fff" opacity=".3"/>
+        <ellipse cx="270" cy="158" rx="9" ry="5" fill="#fff" opacity=".3"/>
       </g>
       <g data-part="lights">
-        <circle cx="210" cy="208" r="8" fill="#ffd84d" stroke="#c79a10" stroke-width="2.5"/>
-        <circle cx="158" cy="203" r="8" fill="#ffd84d" stroke="#c79a10" stroke-width="2.5"/>
-        <circle cx="262" cy="203" r="8" fill="#ffd84d" stroke="#c79a10" stroke-width="2.5"/>
-        <circle cx="112" cy="191" r="7" fill="#ffd84d" stroke="#c79a10" stroke-width="2.5"/>
-        <circle cx="308" cy="191" r="7" fill="#ffd84d" stroke="#c79a10" stroke-width="2.5"/>
+        <circle cx="210" cy="208" r="8" fill="#ffd84d" filter="url(#fGlowBig)"/>
+        <circle cx="158" cy="203" r="8" fill="#7ef5c0" filter="url(#fGlowBig)"/>
+        <circle cx="262" cy="203" r="8" fill="#7ef5c0" filter="url(#fGlowBig)"/>
+        <circle cx="112" cy="191" r="7" fill="#ffd84d" filter="url(#fGlowBig)"/>
+        <circle cx="308" cy="191" r="7" fill="#ffd84d" filter="url(#fGlowBig)"/>
       </g>`,
   },
 };
@@ -582,48 +800,48 @@ const VEHICLES = {
 /* =====================================================
    顾客（SVG 头像 + 台词，prefer 为偏好载具）
 ===================================================== */
-const av = (inner, bg) => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${bg}"/>${inner}</svg>`;
-const FACE = (skin) => `<circle cx="50" cy="55" r="26" fill="${skin}"/><circle cx="41" cy="52" r="3.2" fill="#222"/><circle cx="59" cy="52" r="3.2" fill="#222"/><path d="M43 65 Q50 71 57 65" stroke="#7a4a2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+const av = (inner, bg, bg2) => `<svg viewBox="0 0 100 100"><defs></defs><circle cx="50" cy="50" r="50" fill="${bg}"/><circle cx="38" cy="34" r="46" fill="${bg2 || "#ffffff"}" opacity=".12"/>${inner}</svg>`;
+const FACE = (skin) => `<circle cx="50" cy="55" r="26" fill="url(#${skin})"/><circle cx="41" cy="52" r="3.2" fill="#26211c"/><circle cx="59" cy="52" r="3.2" fill="#26211c"/><circle cx="42.2" cy="50.8" r="1" fill="#fff"/><circle cx="60.2" cy="50.8" r="1" fill="#fff"/><ellipse cx="36" cy="61" rx="4" ry="2.5" fill="#ff8a65" opacity=".35"/><ellipse cx="64" cy="61" rx="4" ry="2.5" fill="#ff8a65" opacity=".35"/><path d="M43 65 Q50 71 57 65" stroke="#7a4a2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
 
 const CUSTOMERS = [
   {
     name: "王机长", title: "民航飞行员", prefer: "plane",
-    avatar: av(FACE("#f2c79a") + `<path d="M22 44 Q50 16 78 44 L78 38 Q50 8 22 38 Z" fill="#5b4632"/><rect x="22" y="40" width="56" height="8" rx="4" fill="#3c2e20"/><circle cx="38" cy="44" r="7" fill="#cfe6f5" stroke="#3c2e20" stroke-width="2.5"/><circle cx="62" cy="44" r="7" fill="#cfe6f5" stroke="#3c2e20" stroke-width="2.5"/>`, "#58b7e8"),
+    avatar: av(FACE("gSkin") + `<path d="M22 44 Q50 16 78 44 L78 38 Q50 8 22 38 Z" fill="#5b4632"/><path d="M26 38 Q50 16 74 38 L74 34 Q50 14 26 34 Z" fill="#fff" opacity=".18"/><rect x="22" y="40" width="56" height="8" rx="4" fill="#3c2e20"/><circle cx="38" cy="44" r="7" fill="url(#gGlass)" stroke="#3c2e20" stroke-width="2.5"/><circle cx="62" cy="44" r="7" fill="url(#gGlass)" stroke="#3c2e20" stroke-width="2.5"/>`, "#58b7e8", "#bfe6ff"),
     lines: ["航线又加班了，给我来一架{v}，要压铸件的轻量化机身！", "我赶时间起飞，{v}拼快一点！"],
   },
   {
     name: "雷将军", title: "装甲兵司令", prefer: "tank",
-    avatar: av(FACE("#e8b98a") + `<path d="M24 42 Q50 22 76 42 L76 36 Q50 14 24 36 Z" fill="#4a5d3a"/><rect x="24" y="38" width="52" height="9" rx="3" fill="#3a4a2e"/><path d="M50 26 l2.4 5 5.5.5 -4 3.8 1.1 5.4 -5-2.7 -5 2.7 1.1-5.4 -4-3.8 5.5-.5 Z" fill="#ffd84d"/>`, "#6c7b53"),
+    avatar: av(FACE("gSkin2") + `<path d="M24 42 Q50 22 76 42 L76 36 Q50 14 24 36 Z" fill="#4a5d3a"/><path d="M28 36 Q50 20 72 36 L72 33 Q50 18 28 33 Z" fill="#fff" opacity=".15"/><rect x="24" y="38" width="52" height="9" rx="3" fill="#3a4a2e"/><path d="M50 26 l2.4 5 5.5.5 -4 3.8 1.1 5.4 -5-2.7 -5 2.7 1.1-5.4 -4-3.8 5.5-.5 Z" fill="#ffd84d" filter="url(#fGlow)"/>`, "#6c7b53", "#d6e6b8"),
     lines: ["演习就在下周！这台{v}的装甲件必须零气孔！", "士兵们等着呢，{v}给我用最好的脱模剂！"],
   },
   {
     name: "林博士", title: "航天研究院总师", prefer: "rocket",
-    avatar: av(FACE("#f5d3ae") + `<path d="M28 40 Q50 24 72 40 L72 34 Q50 18 28 34 Z" fill="#dfe6ea"/><rect x="32" y="47" width="14" height="11" rx="3" fill="none" stroke="#2b3a45" stroke-width="3"/><rect x="54" y="47" width="14" height="11" rx="3" fill="none" stroke="#2b3a45" stroke-width="3"/><path d="M46 52 H54" stroke="#2b3a45" stroke-width="3"/>`, "#9db0bd"),
+    avatar: av(FACE("gSkin") + `<path d="M28 40 Q50 24 72 40 L72 34 Q50 18 28 34 Z" fill="#dfe6ea"/><rect x="32" y="47" width="14" height="11" rx="3" fill="rgba(170,220,255,.25)" stroke="#2b3a45" stroke-width="3"/><rect x="54" y="47" width="14" height="11" rx="3" fill="rgba(170,220,255,.25)" stroke="#2b3a45" stroke-width="3"/><path d="M46 52 H54" stroke="#2b3a45" stroke-width="3"/>`, "#9db0bd", "#e9f2f8"),
     lines: ["发射窗口不等人！{v}的结构件公差不能超过 0.05 毫米。", "课题经费批下来了，做一台{v}，切削面要镜面级！"],
   },
   {
     name: "杨宇航", title: "空间站宇航员", prefer: "satellite",
-    avatar: av(FACE("#f2c79a") + `<circle cx="50" cy="52" r="34" fill="none" stroke="#e8eef3" stroke-width="6"/><rect x="36" y="80" width="28" height="10" rx="5" fill="#e8eef3"/><circle cx="74" cy="32" r="6" fill="#ff9d3c"/>`, "#2b5d9e"),
+    avatar: av(FACE("gSkin") + `<circle cx="50" cy="52" r="34" fill="none" stroke="#e8eef3" stroke-width="6"/><circle cx="50" cy="52" r="34" fill="none" stroke="#9fb6c6" stroke-width="2" opacity=".7"/><rect x="36" y="80" width="28" height="10" rx="5" fill="#e8eef3"/><circle cx="74" cy="32" r="6" fill="#ff9d3c" filter="url(#fGlow)"/>`, "#2b5d9e", "#a8cdf5"),
     lines: ["出舱任务要用，来一台{v}，太空可没法返修哦。", "失重环境最怕毛刺，{v}的零件请认真精加工！"],
   },
   {
     name: "祖格", title: "外星访客", prefer: "ufo",
-    avatar: av(`<ellipse cx="50" cy="56" rx="26" ry="30" fill="#7ec850"/><ellipse cx="40" cy="52" rx="8" ry="11" fill="#142008"/><ellipse cx="60" cy="52" rx="8" ry="11" fill="#142008"/><path d="M44 74 Q50 78 56 74" stroke="#3a5c1e" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M50 26 L50 12" stroke="#7ec850" stroke-width="3"/><circle cx="50" cy="10" r="5" fill="#ffd84d"/>`, "#1d2a3a"),
+    avatar: av(`<ellipse cx="50" cy="56" rx="26" ry="30" fill="url(#gAlien)"/><ellipse cx="40" cy="52" rx="8" ry="11" fill="#142008"/><ellipse cx="60" cy="52" rx="8" ry="11" fill="#142008"/><ellipse cx="42" cy="48" rx="2.4" ry="3" fill="#bdf08e"/><ellipse cx="62" cy="48" rx="2.4" ry="3" fill="#bdf08e"/><path d="M44 74 Q50 78 56 74" stroke="#3a5c1e" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M50 26 L50 12" stroke="#7ec850" stroke-width="3"/><circle cx="50" cy="10" r="5" fill="#ffd84d" filter="url(#fGlowBig)"/>`, "#1d2a3a", "#5e88b5"),
     lines: ["滴——星际座驾抛锚了，地球人，造一台{v}！", "你们的铝合金压铸技术……勉强达到银河标准，{v}，快。"],
   },
   {
     name: "钱多多", title: "神秘富豪", prefer: null,
-    avatar: av(FACE("#f2c79a") + `<rect x="30" y="8" width="40" height="22" rx="3" fill="#23272b"/><rect x="22" y="28" width="56" height="8" rx="4" fill="#23272b"/><path d="M40 62 Q50 56 60 62" stroke="#3c2e20" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="64" cy="52" r="6.5" fill="none" stroke="#c9a227" stroke-width="2.5"/>`, "#c9a227"),
+    avatar: av(FACE("gSkin") + `<rect x="30" y="8" width="40" height="22" rx="3" fill="#23272b"/><rect x="30" y="22" width="40" height="5" fill="#c9a227"/><rect x="22" y="28" width="56" height="8" rx="4" fill="#23272b"/><path d="M40 62 Q50 56 60 62" stroke="#3c2e20" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="64" cy="52" r="6.5" fill="rgba(255,240,200,.2)" stroke="#c9a227" stroke-width="2.5"/>`, "#c9a227", "#ffe9a8"),
     lines: ["钱不是问题！我的私人收藏馆还缺一台{v}。", "听说你们用的脱模剂是顶级货？给我来台{v}验验。"],
   },
   {
     name: "小铝豆", title: "压铸学徒工", prefer: null,
-    avatar: av(FACE("#f5d3ae") + `<path d="M26 42 Q50 20 74 42 L74 38 Q50 14 26 38 Z" fill="#ffd84d"/><rect x="22" y="40" width="56" height="7" rx="3.5" fill="#e8b50f"/><rect x="46" y="20" width="8" height="14" fill="#ffd84d"/>`, "#ff9d3c"),
+    avatar: av(FACE("gSkin") + `<path d="M26 42 Q50 20 74 42 L74 38 Q50 14 26 38 Z" fill="#ffd84d"/><path d="M30 38 Q50 20 70 38 L70 35 Q50 18 30 35 Z" fill="#fff" opacity=".3"/><rect x="22" y="40" width="56" height="7" rx="3.5" fill="#e8b50f"/><rect x="46" y="20" width="8" height="14" fill="#ffd84d"/>`, "#ff9d3c", "#ffd9a8"),
     lines: ["师傅！我想看你做一台{v}，喷脱模剂的手法教教我！", "车间主任说……说要交一台{v}，全靠你了师傅！"],
   },
   {
     name: "特工 K", title: "神秘机构特工", prefer: null,
-    avatar: av(FACE("#e8b98a") + `<path d="M20 42 Q50 18 80 42 L80 34 Q50 10 20 34 Z" fill="#23272b"/><rect x="16" y="40" width="68" height="7" rx="3.5" fill="#101316"/><rect x="33" y="48" width="14" height="9" rx="2" fill="#101316"/><rect x="53" y="48" width="14" height="9" rx="2" fill="#101316"/><path d="M47 52 H53" stroke="#101316" stroke-width="3"/>`, "#3c454e"),
+    avatar: av(FACE("gSkin2") + `<path d="M20 42 Q50 18 80 42 L80 34 Q50 10 20 34 Z" fill="#23272b"/><path d="M24 34 Q50 14 76 34 L76 31 Q50 13 24 31 Z" fill="#fff" opacity=".1"/><rect x="16" y="40" width="68" height="7" rx="3.5" fill="#101316"/><rect x="33" y="48" width="14" height="9" rx="2" fill="#101316"/><rect x="53" y="48" width="14" height="9" rx="2" fill="#101316"/><path d="M47 52 H53" stroke="#101316" stroke-width="3"/><path d="M35 50 L40 50" stroke="#4a90c2" stroke-width="1.6" opacity=".8"/><path d="M55 50 L60 50" stroke="#4a90c2" stroke-width="1.6" opacity=".8"/>`, "#3c454e", "#9db0bd"),
     lines: ["这是机密任务。一台{v}，不要问，造就是了。", "总部要求 0 缺陷交付，{v}，废品率必须为零。"],
   },
 ];
@@ -742,7 +960,7 @@ function renderVehicle() {
   $("vehName").textContent = `${v.emoji} ${v.name} · 交付价 ${v.price}💰`;
   $("bayMsg").textContent = "灰色虚影 = 待压铸装配的零件";
   const wrap = document.createElement("div");
-  wrap.innerHTML = `<svg class="vehicle" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">${v.svg}</svg>`;
+  wrap.innerHTML = `<svg class="vehicle" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">${v.shadow || ""}${v.svg}</svg>`;
   const svg = wrap.firstElementChild;
   svg.querySelectorAll("[data-part]").forEach((g) => {
     if (!state.doneParts.includes(g.dataset.part)) g.classList.add("ghost");
@@ -877,7 +1095,7 @@ function buildGauge({ title, sub, product, productLabel, leftLabel, rightLabel, 
   $("stationBody").innerHTML = `
     <div class="gauge-wrap">
       <div class="gauge-product">
-        <svg class="bottle" viewBox="0 0 26 34"><rect x="8" y="0" width="10" height="6" rx="1.5" fill="#8d99a6"/><path d="M6 8 H20 L22 14 V31 a3 3 0 0 1 -3 3 H7 a3 3 0 0 1 -3 -3 V14 Z" fill="${btnClass === "blue" ? "#58b7e8" : "#ff9d3c"}"/><rect x="7" y="18" width="12" height="9" rx="1.5" fill="#fff" opacity=".85"/></svg>
+        <svg class="bottle" viewBox="0 0 26 34"><rect x="8" y="0" width="10" height="6" rx="1.5" fill="url(#gSteelDark)"/><path d="M6 8 H20 L22 14 V31 a3 3 0 0 1 -3 3 H7 a3 3 0 0 1 -3 -3 V14 Z" fill="${btnClass === "blue" ? "#58b7e8" : "#ff9d3c"}"/><path d="M6 8 H20 L21 11 H5.5 Z" fill="#fff" opacity=".3"/><rect x="7" y="18" width="12" height="9" rx="1.5" fill="#fff" opacity=".88"/></svg>
         <span>${productLabel}：<b>${product}</b></span>
       </div>
       <div class="gauge" id="gauge">
@@ -971,15 +1189,30 @@ function startCasting() {
   $("stationBody").innerHTML = `
     <div class="casting" id="castBox">
       <svg class="machine-svg" viewBox="0 0 420 170">
-        <rect x="10" y="20" width="400" height="130" rx="12" fill="#0e151d" stroke="#32434f" stroke-width="2"/>
-        <g class="mold-half mold-left"><path d="M70 45 H160 V125 H70 Z" fill="#3c4a58" stroke="#5a7184" stroke-width="3"/><path d="M160 65 H145 V105 H160 Z" fill="#1a232c"/></g>
-        <g class="mold-half mold-right"><path d="M350 45 H260 V125 H350 Z" fill="#3c4a58" stroke="#5a7184" stroke-width="3"/><path d="M260 65 H275 V105 H260 Z" fill="#1a232c"/></g>
-        <g class="spark">
-          <circle cx="210" cy="58" r="4" fill="#ffd84d"/><circle cx="196" cy="112" r="3" fill="#ff9d3c"/>
-          <circle cx="226" cy="100" r="3.5" fill="#ffd84d"/><circle cx="210" cy="85" r="5" fill="#ff6a3c"/>
+        <rect x="10" y="20" width="400" height="130" rx="12" fill="#0c1219" stroke="#32434f" stroke-width="2"/>
+        <rect x="10" y="20" width="400" height="10" rx="5" fill="#1c2937"/>
+        <circle class="molten" cx="210" cy="85" r="46" fill="url(#gMolten)"/>
+        <g class="mold-half mold-left">
+          <path d="M70 45 H160 V125 H70 Z" fill="url(#gSteelDark)" stroke="#5a7184" stroke-width="3"/>
+          <path d="M70 45 H160 V52 H70 Z" fill="#fff" opacity=".18"/>
+          <path d="M160 65 H145 V105 H160 Z" fill="#141c24"/>
+          <circle cx="86" cy="60" r="4" fill="#39444f"/><circle cx="86" cy="110" r="4" fill="#39444f"/>
         </g>
-        <rect x="365" y="75" width="45" height="20" rx="6" fill="#5a6570"/>
-        <text x="210" y="160" text-anchor="middle" fill="#9db0bd" font-size="11">RL 高性能水基脱模剂 + 柱塞润滑剂 保驾护航</text>
+        <g class="mold-half mold-right">
+          <path d="M350 45 H260 V125 H350 Z" fill="url(#gSteelDark)" stroke="#5a7184" stroke-width="3"/>
+          <path d="M260 45 H350 V52 H260 Z" fill="#fff" opacity=".18"/>
+          <path d="M260 65 H275 V105 H260 Z" fill="#141c24"/>
+          <circle cx="334" cy="60" r="4" fill="#39444f"/><circle cx="334" cy="110" r="4" fill="#39444f"/>
+        </g>
+        <g class="spark">
+          <circle cx="210" cy="58" r="4" fill="#ffd84d" filter="url(#fGlow)"/>
+          <circle cx="196" cy="112" r="3" fill="#ff9d3c" filter="url(#fGlow)"/>
+          <circle cx="226" cy="100" r="3.5" fill="#ffd84d" filter="url(#fGlow)"/>
+          <circle cx="210" cy="85" r="5" fill="#ff6a3c" filter="url(#fGlowBig)"/>
+        </g>
+        <rect x="365" y="75" width="45" height="20" rx="6" fill="url(#gSteelDark)"/>
+        <rect x="395" y="70" width="10" height="30" rx="3" fill="#39444f"/>
+        <text x="210" y="162" text-anchor="middle" fill="#9db0bd" font-size="11">RL 高性能水基脱模剂 + 柱塞润滑剂 保驾护航</text>
       </svg>
       <div class="cast-label" id="castLabel">${CAST_PHASES[0]}</div>
     </div>`;
